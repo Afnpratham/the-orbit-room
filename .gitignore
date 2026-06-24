@@ -1,0 +1,39 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.npm-cache/
+*.local
+
+# Vercel link metadata
+.vercel/
+
+# Local tooling / editor
+.claude/
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.sw?
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Unused local video variants for the cosmic-flower background (not served;
+# the app uses the clean / mobile / 4k-clean encodes that ARE committed).
+orbitroom/public/cosmic-flower-pingpong-8k.mp4
+orbitroom/public/cosmic-flower-pingpong-4k.mp4
+orbitroom/public/cosmic-flower-pingpong-4k.webm
+orbitroom/public/cosmic-flower-pingpong.mp4
+orbitroom/public/cosmic-flower-pingpong.webm
+orbitroom/public/cosmic-flower.mp4
+orbitroom/public/cosmic-flower.webm
+orbitroom/public/flower-frames/
+
+# Raw Work-page frame sequences (the encoded videos are committed instead).
+projectroom/public/work/frames/

@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  * {
+    cursor: auto;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #030303;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(139, 189, 255, 0.28);
+  color: #f8fbff;
+}
+
+.cursor-glow {
+  --cursor-glow-x: 50vw;
+  --cursor-glow-y: 45vh;
+  --cursor-glow-trail-x: 50vw;
+  --cursor-glow-trail-y: 45vh;
+  --cursor-glow-opacity: 0;
+  --cursor-glow-intensity: 0;
+  --cursor-glow-scale: 1;
+  mix-blend-mode: screen;
+  contain: layout paint style;
+}
+
+.cursor-glow__ambient,
+.cursor-glow__main,
+.cursor-glow__center {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+}
+
+.cursor-glow__ambient {
+  left: var(--cursor-glow-trail-x);
+  top: var(--cursor-glow-trail-y);
+  width: 1040px;
+  height: 1040px;
+  opacity: calc(var(--cursor-glow-opacity) * 0.82);
+  transform: translate3d(-50%, -50%, 0) scale(calc(var(--cursor-glow-scale) * 1.02));
+  background:
+    radial-gradient(circle at 50% 50%, rgba(72, 145, 228, 0.38), transparent 54%),
+    radial-gradient(circle at 40% 44%, rgba(160, 202, 242, 0.22), transparent 38%);
+  filter: blur(86px) saturate(145%);
+}
+
+.cursor-glow__main {
+  left: var(--cursor-glow-x);
+  top: var(--cursor-glow-y);
+  width: 620px;
+  height: 620px;
+  opacity: calc(var(--cursor-glow-opacity) * 1);
+  transform: translate3d(-50%, -50%, 0) scale(var(--cursor-glow-scale));
+  background:
+    radial-gradient(circle at 48% 46%, rgba(255, 255, 255, 0.16), transparent 12%),
+    radial-gradient(circle at 50% 50%, rgba(125, 185, 245, 0.56), transparent 32%),
+    radial-gradient(circle at 50% 50%, rgba(42, 126, 230, 0.32), transparent 64%);
+  filter: blur(42px) saturate(155%);
+}
+
+.cursor-glow__center {
+  left: var(--cursor-glow-x);
+  top: var(--cursor-glow-y);
+  width: 260px;
+  height: 260px;
+  opacity: calc(0.22 + (var(--cursor-glow-intensity) * 0.38));
+  transform: translate3d(-50%, -50%, 0) scale(calc(0.92 + (var(--cursor-glow-intensity) * 0.18)));
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.28), transparent 18%),
+    radial-gradient(circle at 50% 50%, rgba(110, 185, 255, 0.28), transparent 58%);
+  filter: blur(26px);
+}
+
+.services-cosmic-bg__void {
+  position: absolute;
+  inset: -18%;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 184, 107, 0.12), transparent 7%),
+    radial-gradient(circle at 50% 42%, rgba(0, 214, 255, 0.16), transparent 18%),
+    radial-gradient(circle at 50% 42%, rgba(0, 80, 255, 0.1), transparent 34%),
+    radial-gradient(circle at 50% 42%, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.92) 64%);
+  filter: blur(4px);
+}
+
+.services-cosmic-bg__singularity {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(42vw, 560px);
+  aspect-ratio: 1;
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, #010101 0 32%, rgba(2, 2, 2, 0.92) 34%, transparent 41%),
+    radial-gradient(circle, rgba(255, 184, 107, 0.28), transparent 52%),
+    radial-gradient(circle, rgba(0, 214, 255, 0.14), transparent 72%);
+  box-shadow:
+    0 0 90px rgba(0, 214, 255, 0.1),
+    0 0 120px rgba(255, 184, 107, 0.08),
+    inset 0 0 48px rgba(0, 0, 0, 0.9);
+}
+
+.services-cosmic-bg__ring {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 999px;
+  border: 1px solid rgba(170, 213, 255, 0.13);
+  filter: blur(0.2px);
+}
+
+.services-cosmic-bg__ring--outer {
+  width: min(92vw, 1180px);
+  height: min(30vw, 360px);
+  box-shadow:
+    0 0 72px rgba(0, 214, 255, 0.12),
+    inset 0 0 48px rgba(0, 80, 255, 0.08);
+}
+
+.services-cosmic-bg__ring--inner {
+  width: min(66vw, 840px);
+  height: min(20vw, 240px);
+  border-color: rgba(255, 184, 107, 0.12);
+  box-shadow:
+    0 0 54px rgba(255, 184, 107, 0.1),
+    inset 0 0 44px rgba(0, 214, 255, 0.07);
+}
+
+.services-cosmic-bg__ribbon {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(92vw, 1180px);
+  height: 120px;
+  border-radius: 999px;
+  transform: translate3d(-50%, -50%, 0) rotate(-4deg);
+  filter: blur(34px);
+  mix-blend-mode: screen;
+}
+
+.services-cosmic-bg__ribbon--cyan {
+  background: radial-gradient(ellipse, rgba(0, 214, 255, 0.26), rgba(0, 80, 255, 0.12) 42%, transparent 72%);
+}
+
+.services-cosmic-bg__ribbon--amber {
+  height: 90px;
+  transform: translate3d(-50%, -50%, 0) rotate(3deg);
+  background: radial-gradient(ellipse, rgba(255, 184, 107, 0.24), rgba(255, 184, 107, 0.08) 38%, transparent 72%);
+}
+
+.services-cosmic-bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.14) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 62% 72%, rgba(0, 214, 255, 0.08) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 82% 18%, rgba(255, 184, 107, 0.08) 0 1px, transparent 1.5px);
+  background-size: 190px 190px, 260px 260px, 330px 330px;
+  mask-image: radial-gradient(circle at 50% 42%, black 0%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .cursor-glow {
+    display: none !important;
+  }
+
+  .services-cosmic-bg__ring,
+  .services-cosmic-bg__ribbon,
+  .services-cosmic-bg__singularity {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-cosmic-bg__singularity {
+    width: 560px;
+    opacity: 0.58;
+  }
+
+  .services-cosmic-bg__ring--outer {
+    width: 780px;
+    height: 240px;
+  }
+
+  .services-cosmic-bg__ring--inner {
+    width: 560px;
+    height: 170px;
+  }
+
+  .services-cosmic-bg__ribbon {
+    width: 720px;
+    opacity: 0.65;
+  }
+}
